@@ -1,0 +1,26 @@
+package net.donila.friend.client;
+
+import net.minecraft.client.render.entity.BipedEntityRenderer;
+import net.minecraft.client.render.entity.EntityRendererFactory;
+import net.minecraft.client.render.entity.model.EntityModelLayers;
+import net.minecraft.client.render.entity.model.PlayerEntityModel;
+import net.minecraft.util.Identifier;
+
+import net.donila.friend.McFriend;
+import net.donila.friend.face.Peeper;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+
+@Environment(EnvType.CLIENT)
+public class PeeperRenderer extends BipedEntityRenderer<Peeper, PlayerEntityModel<Peeper>> {
+   private static final Identifier SKIN = McFriend.id("textures/entity/borya2.png");
+
+   public PeeperRenderer(EntityRendererFactory.Context context) {
+      super(context, new PlayerEntityModel(context.getPart(EntityModelLayers.field_27581), true), 0.5F);
+      this.addFeature(new FaceLayer(this));
+   }
+
+   public Identifier getTextureLocation(Peeper peeper) {
+      return SKIN;
+   }
+}
