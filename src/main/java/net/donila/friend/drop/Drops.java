@@ -39,7 +39,6 @@ public final class Drops {
                }
 
                pop(who);
-               Taken var10001 = new Taken;
                ItemStack var10003 = lying.copyWithCount(taken);
                Entity var12 = dropped.getOwner();
                PlayerEntity var10004;
@@ -50,7 +49,7 @@ public final class Drops {
                   var10004 = null;
                }
 
-               var10001.<init>(var10003, var10004, dropped.getItemAge());
+               Taken var10001 = new Taken(var10003, var10004, dropped.getItemAge());
                took.add(var10001);
             }
          }

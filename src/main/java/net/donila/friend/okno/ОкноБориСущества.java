@@ -101,7 +101,6 @@ public record ОкноБориСущества(List<Существо> кто) im
          вещи.add(e.getEquippedStack(место).copy());
       }
 
-      Существо var10000 = new Существо;
       int var10002 = e.getId();
       Identifier var10003 = Registries.ENTITY_TYPE.getId(e.getType());
       double var10004 = e.getX();
@@ -123,7 +122,7 @@ public record ОкноБориСущества(List<Существо> кто) im
          var10018 = null;
       }
 
-      var10000.<init>(var10002, var10003, var10004, var10005, var10006, var10007, var10008, var10009, var10010, var10011, числа, вещи, var10014, var10015, var10016, var10017, var10018, 0);
+      Существо var10000 = new Существо(var10002, var10003, var10004, var10005, var10006, var10007, var10008, var10009, var10010, var10011, числа, вещи, var10014, var10015, var10016, var10017, var10018, 0);
       return var10000;
    }
 

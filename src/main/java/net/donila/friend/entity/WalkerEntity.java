@@ -454,19 +454,11 @@ public class WalkerEntity extends PathAwareEntity {
 
             public ScreenHandler createMenu(int id, PlayerInventory theirs, PlayerEntity who) {
                return new GenericContainerScreenHandler(ScreenHandlerType.field_17326, id, theirs, WalkerEntity.this.bag, 3) {
-                  // $FF: synthetic field
-                  final <undefinedtype> this$1;
-
-                  {
-                     super(arg0, arg1, arg2, arg3, arg4);
-                     this.this$1 = this$1;
-                  }
-
                   public void onClosed(PlayerEntity who) {
                      super.onClosed(who);
-                     if (this.this$1.this$0.goal != null) {
-                        McFriend.LOGGER.info(this.this$1.this$0.ярлык() + "Ходок: в мешке что-то поменяли — пересчитываю");
-                        this.this$1.this$0.replan();
+                     if (WalkerEntity.this.goal != null) {
+                        McFriend.LOGGER.info(WalkerEntity.this.ярлык() + "Ходок: в мешке что-то поменяли — пересчитываю");
+                        WalkerEntity.this.replan();
                      }
 
                   }

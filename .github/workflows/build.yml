@@ -11,9 +11,23 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
-      - run: ./gradlew build --stacktrace
+      - name: Build
+        run: |
+          ./gradlew build --console=plain 2>&1 | tee build.log
+          exit ${PIPESTATUS[0]}
+      - name: Errors summary
+        if: always()
+        run: |
+          {
+            echo '### Ошибки сборки'
+            echo '```'
+            grep -E -A2 "error:" build.log | grep -v "^--$" | head -400
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mcfriend
-          path: build/libs/*.jar
+          path: |
+            build/libs/*.jar
+            build.log

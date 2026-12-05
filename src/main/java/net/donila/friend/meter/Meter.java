@@ -15,7 +15,7 @@ public final class Meter {
       this.min = min;
       this.max = max;
       this.perMinute = perMinute;
-      this.edges = edges == null ? new double[0] : (double[])(([D)edges).clone();
+      this.edges = edges == null ? new double[0] : edges.clone();
       this.value = this.clamp(start);
    }
 

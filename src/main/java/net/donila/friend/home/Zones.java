@@ -175,7 +175,7 @@ public final class Zones {
    }
 
    static double[][] оболочка(double[][] точки) {
-      double[][] p = (double[][])(([[D)точки).clone();
+      double[][] p = точки.clone();
       Arrays.sort(p, (a, b) -> a[0] != b[0] ? Double.compare(a[0], b[0]) : Double.compare(a[1], b[1]));
       double[][] out = new double[p.length * 2][];
       int k = 0;
