@@ -1,7 +1,6 @@
 package net.donila.friend.entity;
 
 import net.minecraft.entity.ai.control.JumpControl;
-import net.minecraft.entity.ai.control.MoveControl.State;
 import net.minecraft.entity.ai.control.MoveControl;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.mob.MobEntity;
